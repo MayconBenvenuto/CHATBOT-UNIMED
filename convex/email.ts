@@ -4,7 +4,7 @@
 
 import { action } from "./_generated/server";
 import { v } from "convex/values";
-import { api } from "./_generated/api";
+import { api, internal } from "./_generated/api";
 import { Resend } from "resend";
 
 export const sendLeadEmail = action({
@@ -40,7 +40,7 @@ export const sendLeadEmail = action({
 
       // Busca os dados do lead no banco
       console.log("[sendLeadEmail] Buscando dados do lead:", args.leadId);
-      const lead = await ctx.runQuery(api.leads.getLead, { leadId: args.leadId });
+      const lead = await ctx.runQuery(internal.leads.getLead, { leadId: args.leadId });
       
       if (!lead) {
         console.error("[sendLeadEmail] ERRO - Lead não encontrado para ID:", args.leadId);
