@@ -1,4 +1,4 @@
-import { mutation, query } from "./_generated/server";
+import { internalQuery, mutation } from "./_generated/server";
 import { v } from "convex/values";
 
 export const createLead = mutation({
@@ -9,7 +9,7 @@ export const createLead = mutation({
     temCnpj: v.boolean(),
   },
   handler: async (ctx, args) => {
-    console.log("[createLead] Novo lead recebido:", args);
+    console.log("[createLead] Novo lead recebido");
     const leadId = await ctx.db.insert("leads", {
       ...args,
       status: "em_andamento",
@@ -37,13 +37,13 @@ export const updateLead = mutation({
   },
   handler: async (ctx, args) => {
     const { leadId, ...updates } = args;
-    console.log("[updateLead] Atualizando lead:", leadId, updates);
+    console.log("[updateLead] Atualizando lead:", leadId);
     await ctx.db.patch(leadId, updates);
     return leadId;
   },
 });
 
-export const getLead = query({
+export const getLead = internalQuery({
   args: { leadId: v.id("leads") },
   handler: async (ctx, args) => {
     return await ctx.db.get(args.leadId);

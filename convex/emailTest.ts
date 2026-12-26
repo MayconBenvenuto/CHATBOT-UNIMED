@@ -1,9 +1,9 @@
 "use node";
 
-import { action } from "./_generated/server";
+import { internalAction } from "./_generated/server";
 
 // Esta action testa se um e-mail de teste está sendo enviado corretamente
-export const sendTestEmail = action({
+export const sendTestEmail = internalAction({
   args: {},  
   handler: async (_ctx, _args) => {
     try {
